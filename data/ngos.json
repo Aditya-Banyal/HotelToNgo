@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "name": "Asha Foundation",
+    "lat": 28.6139,
+    "lon": 77.2090,
+    "capacity": 120,
+    "food_type": ["veg"]
+  },
+  {
+    "id": 2,
+    "name": "Food Help NGO",
+    "lat": 28.6185,
+    "lon": 77.2200,
+    "capacity": 90,
+    "food_type": ["veg", "non-veg"]
+  },
+  {
+    "id": 3,
+    "name": "Seva Kitchen",
+    "lat": 28.7040,
+    "lon": 77.1020,
+    "capacity": 150,
+    "food_type": ["veg"]
+  },
+  {
+    "id": 4,
+    "name": "Helping Hands Delhi",
+    "lat": 28.7100,
+    "lon": 77.1200,
+    "capacity": 110,
+    "food_type": ["veg", "non-veg"]
+  },
+  {
+    "id": 5,
+    "name": "Noida Relief Trust",
+    "lat": 28.5350,
+    "lon": 77.3910,
+    "capacity": 130,
+    "food_type": ["veg"]
+  },
+  {
+    "id": 6,
+    "name": "Care & Share",
+    "lat": 28.5300,
+    "lon": 77.3800,
+    "capacity": 85,
+    "food_type": ["veg", "non-veg"]
+  },
+  {
+    "id": 7,
+    "name": "Gurgaon Food Bank",
+    "lat": 28.4590,
+    "lon": 77.0260,
+    "capacity": 140,
+    "food_type": ["veg"]
+  },
+  {
+    "id": 8,
+    "name": "Annadaan Trust",
+    "lat": 28.4700,
+    "lon": 77.0400,
+    "capacity": 100,
+    "food_type": ["veg", "non-veg"]
+  },
+  {
+    "id": 9,
+    "name": "Ghaziabad Welfare",
+    "lat": 28.6690,
+    "lon": 77.4530,
+    "capacity": 95,
+    "food_type": ["veg"]
+  },
+  {
+    "id": 10,
+    "name": "Faridabad Helpers",
+    "lat": 28.4080,
+    "lon": 77.3170,
+    "capacity": 105,
+    "food_type": ["veg", "non-veg"]
+  },
+  {
+    "id": 11,
+    "name": "North Delhi Aid",
+    "lat": 28.7510,
+    "lon": 77.1170,
+    "capacity": 115,
+    "food_type": ["veg"]
+  },
+  {
+    "id": 12,
+    "name": "East Delhi Support",
+    "lat": 28.6280,
+    "lon": 77.3640,
+    "capacity": 125,
+    "food_type": ["veg", "non-veg"]
+  },
+  {
+    "id": 13,
+    "name": "West Delhi Care",
+    "lat": 28.5500,
+    "lon": 76.9600,
+    "capacity": 80,
+    "food_type": ["veg"]
+  },
+  {
+    "id": 14,
+    "name": "Outer Delhi Outreach",
+    "lat": 28.6600,
+    "lon": 77.5000,
+    "capacity": 70,
+    "food_type": ["veg", "non-veg"]
+  }
+]
