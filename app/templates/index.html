@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnnSetu - Food Rescue Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        .hero-content {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        .btn-custom {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        .btn-custom:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .features {
+            background: white;
+            padding: 60px 0;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        .api-section {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+        .endpoint {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 5px solid #667eea;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        .method-post {
+            border-left-color: #28a745;
+        }
+        .method-get {
+            border-left-color: #007bff;
+        }
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        .status-badge {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🍽️ AnnSetu</h1>
+            <p>Intelligent Food Rescue & Surplus Management Platform</p>
+            <div class="status-badge">✓ API Running</div>
+            <p style="margin-top: 30px; font-size: 0.95rem;">Connecting restaurants with surplus food to NGOs and communities in need</p>
+            <div>
+                <button class="btn-custom" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">
+                    Explore
+                </button>
+                <button class="btn-custom" onclick="document.getElementById('api').scrollIntoView({behavior: 'smooth'})">
+                    API Docs
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color: #667eea; font-weight: 700; font-size: 2.5rem;">
+                Core Features
+            </h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h4>ML Prediction</h4>
+                        <p>Advanced ML models predict food surplus accurately</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">📍</div>
+                        <h4>Smart Routing</h4>
+                        <p>Find nearby NGOs and optimize delivery routes</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Real-time Data</h4>
+                        <p>Live tracking and notifications via WebSocket</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section class="api-section" id="api">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color: #667eea; font-weight: 700; font-size: 2.5rem;">
+                🔮 ML Prediction Engine
+            </h2>
+            
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                        <form id="predictForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><strong>Restaurant ID</strong></label>
+                                    <select class="form-control" id="restaurant_id" required>
+                                        <option value="">Select Restaurant</option>
+                                        <option value="R001">R001 - Central Delhi</option>
+                                        <option value="R002">R002 - North Delhi</option>
+                                        <option value="R003">R003 - Noida</option>
+                                        <option value="R004">R004 - Gurgaon</option>
+                                        <option value="R005">R005 - Ghaziabad</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><strong>Restaurant Type</strong></label>
+                                    <select class="form-control" id="restaurant_type" required>
+                                        <option value="">Loading...</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><strong>Day of Week (0-6)</strong></label>
+                                    <input type="number" class="form-control" id="day_of_week" min="0" max="6" value="3" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><strong>Average Customers</strong></label>
+                                    <input type="number" class="form-control" id="avg_customers" min="1" value="100" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><strong>Weather Score (0-100)</strong></label>
+                                    <input type="number" class="form-control" id="weather_score" min="0" max="100" value="70" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><strong>Historical Waste (plates)</strong></label>
+                                    <input type="number" class="form-control" id="historical_waste" min="0" value="25" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><strong>Food Type</strong></label>
+                                    <select class="form-control" id="food_type" required>
+                                        <option value="">Select Food Type</option>
+                                        <option value="veg">Vegetarian</option>
+                                        <option value="non-veg">Non-Vegetarian</option>
+                                        <option value="mixed">Mixed</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label"><strong>Is Weekend?</strong></label>
+                                    <select class="form-control" id="is_weekend" required>
+                                        <option value="0">No</option>
+                                        <option value="1">Yes</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Is Holiday?</strong></label>
+                                <select class="form-control" id="is_holiday" required>
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-custom" style="width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                                🚀 Predict Surplus
+                            </button>
+                        </form>
+
+                        <!-- Results Section -->
+                        <div id="resultsDiv" style="margin-top: 30px; display: none;">
+                            <h4 style="color: #667eea; border-bottom: 3px solid #667eea; padding-bottom: 10px;">📊 Prediction Results</h4>
+                            <div id="resultsContent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer">
+        <div class="container">
+            <h4>AnnSetu - Food Rescue Platform</h4>
+            <p style="margin-top: 10px; opacity: 0.8;">Reducing food waste. Feeding communities. Making a difference.</p>
+            <p style="margin-top: 20px; opacity: 0.6; font-size: 0.9rem;">© 2026 AnnSetu. All rights reserved.</p>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Load valid restaurant types on page load
+        async function loadRestaurantTypes() {
+            try {
+                const response = await fetch('/api/restaurant-types');
+                const data = await response.json();
+                const select = document.getElementById('restaurant_type');
+                
+                if (data.restaurant_types) {
+                    // Clear existing options except placeholder
+                    select.innerHTML = '<option value="">Select Type</option>';
+                    
+                    // Add loaded types
+                    data.restaurant_types.forEach(type => {
+                        const option = document.createElement('option');
+                        option.value = type;
+                        option.textContent = type.replace(/_/g, ' ').toUpperCase();
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading restaurant types:', error);
+            }
+        }
+
+        // Load types on page load
+        document.addEventListener('DOMContentLoaded', loadRestaurantTypes);
+
+        document.getElementById('predictForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                restaurant_id: document.getElementById('restaurant_id').value,
+                restaurant_type: document.getElementById('restaurant_type').value,
+                day_of_week: parseInt(document.getElementById('day_of_week').value),
+                avg_customers: parseInt(document.getElementById('avg_customers').value),
+                weather_score: parseInt(document.getElementById('weather_score').value),
+                historical_waste: parseFloat(document.getElementById('historical_waste').value),
+                food_type: document.getElementById('food_type').value,
+                is_weekend: parseInt(document.getElementById('is_weekend').value),
+                is_holiday: parseInt(document.getElementById('is_holiday').value)
+            };
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    let ngoHtml = '<div style="margin-top: 20px;">';
+                    ngoHtml += '<p style="font-size: 1.3rem; margin: 15px 0;"><strong style="color: #28a745;">✓ Predicted Surplus:</strong> <span style="color: #667eea; font-size: 1.5rem; font-weight: bold;">' + data.predicted_surplus + ' plates</span></p>';
+                    ngoHtml += '<p style="font-size: 1.1rem; margin-top: 20px;"><strong style="color: #667eea;">📍 Nearby NGOs Found:</strong> ' + data.nearby_ngos.length + '</p>';
+                    
+                    if (data.nearby_ngos.length > 0) {
+                        ngoHtml += '<div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 10px;">';
+                        data.nearby_ngos.forEach((ngo, index) => {
+                            ngoHtml += '<div style="background: white; padding: 12px; margin: 8px 0; border-radius: 6px; border-left: 4px solid #667eea;">';
+                            ngoHtml += '<strong>' + (ngo.name || ngo.ngo_name || 'Unknown NGO') + '</strong><br>';
+                            let distance = ngo.distance;
+                            if (typeof distance === 'number') {
+                                distance = distance.toFixed(2) + ' km';
+                            } else {
+                                distance = (distance || 'N/A');
+                            }
+                            ngoHtml += '<small>Distance: ' + distance;
+                            if (ngo.capacity) {
+                                ngoHtml += ' | Capacity: ' + ngo.capacity + ' plates';
+                            }
+                            ngoHtml += '</small>';
+                            ngoHtml += '</div>';
+                        });
+                        ngoHtml += '</div>';
+                    }
+                    
+                    ngoHtml += '<p style="margin-top: 15px; font-size: 0.9rem; color: #666;"><strong>Rescue ID:</strong> ' + data.rescue_id + '</p>';
+                    ngoHtml += '</div>';
+
+                    document.getElementById('resultsContent').innerHTML = ngoHtml;
+                    document.getElementById('resultsDiv').style.display = 'block';
+                } else {
+                    const errorMsg = data.error || 'Unknown error occurred';
+                    console.error('API Error:', errorMsg);
+                    document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><strong>Error:</strong> ' + errorMsg + '</div>';
+                    document.getElementById('resultsDiv').style.display = 'block';
+                }
+            } catch (error) {
+                document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger">Error: ' + error.message + '</div>';
+                document.getElementById('resultsDiv').style.display = 'block';
+            }
+        });
+    </script>
+

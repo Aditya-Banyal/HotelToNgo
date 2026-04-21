@@ -1,5 +1,5 @@
-from flask import request, jsonify, Blueprint
-from .ml_engine import predict_surplus
+from flask import request, jsonify, Blueprint, render_template
+from .ml_engine import predict_surplus, le_type
 from .models import RescueRequest, db
 from .data_store import RESTAURANTS
 from .driver import find_nearby_ngos
@@ -7,11 +7,23 @@ from .driver import find_nearby_ngos
 main = Blueprint('main', __name__)
 
 # -------------------------------
+# GET VALID RESTAURANT TYPES
+# -------------------------------
+@main.route("/api/restaurant-types", methods=["GET"])
+def get_restaurant_types():
+    """Returns the valid restaurant types from the ML encoder"""
+    try:
+        types = list(le_type.classes_)
+        return jsonify({"restaurant_types": types})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+# -------------------------------
 # HOME ROUTE
 # -------------------------------
 @main.route("/")
 def home():
-    return jsonify({"message": "Food Rescue API is running"})
+    return render_template("index.html")
 
 
 # -------------------------------
@@ -50,11 +62,16 @@ def predict():
             r_lon,
             food_type,
             predicted,
-            max_distance=30
+            max_distance=50
         )
 
         if not nearby_ngos:
-            return jsonify({"error": "No suitable NGO found"}), 400
+            return jsonify({"error": "No NGO found within 50km", "debug": {
+                "restaurant_lat": r_lat,
+                "restaurant_lon": r_lon,
+                "food_type": food_type,
+                "predicted_surplus": predicted
+            }}), 400
 
         # ✅ Step 5: Create request (NO NGO assigned yet)
         req = RescueRequest(
